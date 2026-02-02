@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thực hành JavaScript: Câu 1 & Câu 2</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .exercise { border-bottom: 2px solid #eee; padding: 20px 0; }
+        .exercise:last-child { border-bottom: none; }
+        label { font-weight: bold; display: block; margin-bottom: 10px; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #2980b9; }
+        .output { background: #273036; color: #f1c40f; padding: 15px; border-radius: 6px; margin-top: 15px; white-space: pre-wrap; font-family: 'Consolas', monospace; font-size: 14px; max-height: 250px; overflow-y: auto; }
+        .total-box { color: #2ecc71; font-weight: bold; font-size: 1.1em; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hệ thống Bài tập JS</h1>
+
+    <div class="exercise">
+        <h3>Câu 1: Kiểm tra tính chất số n</h3>
+        <label>Nhập số nguyên n:</label>
+        <input type="number" id="inputN" placeholder="Ví dụ: 20">
+        <button onclick="giaiCau1()">Kiểm tra Câu 1</button>
+        <div id="out1" class="output" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <h3>Câu 2: FizzBuzz (1 - 50)</h3>
+        <p>Hệ thống sẽ duyệt từ 1 đến 50 và tính tổng các số "Fizz".</p>
+        <button onclick="giaiCau2()" style="background-color: #27ae60;">Chạy FizzBuzz & Tính tổng</button>
+        <div id="out2" class="output" style="display:none;"></div>
+    </div>
+</div>
+
+<script>
+    function giaiCau1() {
+        let n = parseInt(document.getElementById('inputN').value);
+        let out = document.getElementById('out1');
+        
+        if (isNaN(n)) { alert("Vui lòng nhập số!"); return; }
+        out.style.display = "block";
+        let res = "";
+        res += (n % 2 === 0) ? `> Số ${n} là số CHẴN\n` : `> Số ${n} là số LẺ\n`;
+        if (n > 0) res += `> ${n} là số DƯƠNG\n`;
+        else if (n < 0) res += `> ${n} là số ÂM\n`;
+        else res += `> Giá trị bằng 0\n`;
+        if (n > 0) {
+            res += "> Dãy số: ";
+            for (let i = 1; i <= n; i++) res += i + (i === n ? "" : ", ");
+        } else {
+            res += "> Giá trị n không hợp lệ để tạo dãy số";
+        }
+        out.innerText = res;
+    }
+    function giaiCau2() {
+        let out = document.getElementById('out2');
+        out.style.display = "block";
+        
+        let res = "--- KẾT QUẢ FIZZBUZZ ---\n";
+        let tongFizz = 0; 
+
+        for (let i = 1; i <= 50; i++) {
+            if (i % 3 === 0 && i % 5 === 0) {
+                res += "FizzBuzz\n";
+            } 
+            else if (i % 3 === 0) {
+                res += "Fizz\n";
+                tongFizz += i; 
+            } 
+            else if (i % 5 === 0) {
+                res += "Buzz\n";
+            } 
+            else {
+                res += i + "\n";
+            }
+        }
+        res += `\n========================\n`;
+        res += `TỔNG CÁC SỐ LÀ "FIZZ": ${tongFizz}`;
+        out.innerText = res;
+    }
+</script>
+
+</body>
+</html>
